@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Shravani's ExpenseTracker</title>
+
+    <link rel="stylesheet" href="money.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="bg-circle circle1"></div>
+    <div class="bg-circle circle2"></div>
+    <div class="bg-circle circle3"></div>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+           Shravani's Money Tracker
+
+        </div>
+
+        <div class="nav-actions">
+
+            <button id="themeToggle" class="icon-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <button id="downloadPdf" class="premium-btn">
+                <i class="fa-solid fa-file-pdf"></i>
+                Export PDF
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="container">
+
+        <!-- TOP STATS -->
+
+        <section class="stats-grid">
+
+            <div class="glass-card balance-card">
+
+                <h3>Total Balance</h3>
+
+                <h1 id="balanceAmount">
+                    ₹0
+                </h1>
+
+                <span class="growth">
+                    Financial Overview
+                </span>
+
+            </div>
+
+            <div class="glass-card income-card">
+
+                <h3>Income</h3>
+
+                <h2 id="incomeAmount">
+                    ₹0
+                </h2>
+
+            </div>
+
+            <div class="glass-card expense-card">
+
+                <h3>Expenses</h3>
+
+                <h2 id="expenseAmount">
+                    ₹0
+                </h2>
+
+            </div>
+
+            <div class="glass-card savings-card">
+
+                <h3>Savings Rate</h3>
+
+                <h2 id="savingsRate">
+                    0%
+                </h2>
+
+            </div>
+
+        </section>
+
+        <!-- MIDDLE SECTION -->
+
+        <section class="dashboard-grid">
+
+            <!-- TRANSACTION FORM -->
+
+            <div class="glass-card form-card">
+
+                <h2>Add Transaction</h2>
+
+                <form id="transactionForm">
+
+                    <div class="form-group">
+
+                        <label>Transaction Type</label>
+
+                        <select id="type">
+
+                            <option value="income">
+                                Income
+                            </option>
+
+                            <option value="expense">
+                                Expense
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Amount</label>
+
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter Amount"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Category</label>
+
+                        <select id="category">
+
+                            <option>Salary</option>
+                            <option>Food</option>
+                            <option>Travel</option>
+                            <option>Shopping</option>
+                            <option>Bills</option>
+                            <option>Entertainment</option>
+                            <option>Investment</option>
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Date</label>
+
+                        <input
+                            type="date"
+                            id="date">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Description</label>
+
+                        <textarea
+                            id="description"
+                            placeholder="Enter Description"></textarea>
+
+                    </div>
+
+                   <button type="submit" class="premium-btn full-btn">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Add Transaction
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- ANALYTICS -->
+
+            <div class="glass-card analytics-card">
+
+                <h2>Financial Analytics</h2>
+
+                <canvas id="expenseChart"></canvas>
+
+            </div>
+
+        </section>
+
+        <!-- BUDGET SECTION -->
+
+        <section class="budget-section">
+
+            <div class="glass-card budget-card">
+
+                <div class="budget-top">
+
+                    <h2>
+                        Monthly Budget Goal
+                    </h2>
+
+                    <span id="budgetPercent">
+                        0%
+                    </span>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div id="budgetProgress"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SEARCH -->
+
+        <section class="search-section">
+
+            <div class="glass-card">
+
+                <div class="search-wrapper">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search transactions...">
+
+                    <select id="filterCategory">
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                        <option value="Salary">
+                            Salary
+                        </option>
+
+                        <option value="Food">
+                            Food
+                        </option>
+
+                        <option value="Travel">
+                            Travel
+                        </option>
+
+                        <option value="Shopping">
+                            Shopping
+                        </option>
+
+                        <option value="Bills">
+                            Bills
+                        </option>
+
+                        <option value="Entertainment">
+                            Entertainment
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRANSACTION HISTORY -->
+
+        <section class="history-section">
+
+            <div class="glass-card">
+
+                <div class="history-header">
+
+                    <h2>
+                        Transaction History
+                    </h2>
+
+                    <div id="transactionCount">
+                        0 Transactions
+                    </div>
+
+                </div>
+
+                <div id="transactionList">
+
+                    <!-- JS -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CHARTS -->
+
+        <section class="charts-grid">
+
+            <div class="glass-card">
+
+                <h2>
+                    Category Distribution
+                </h2>
+
+                <canvas id="pieChart"></canvas>
+
+            </div>
+
+            <div class="glass-card">
+
+                <h2>
+                    Monthly Spending
+                </h2>
+
+                <canvas id="barChart"></canvas>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="money.js"></script>
+
+</body>
+
+</html>
